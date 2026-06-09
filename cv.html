@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Oshadhini Wanuththara</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Layout: leave space under the header/navigation and keep the iframe sized to fit */
+        html,body{height:100%;margin:0}
+        .cv-header{display:flex; align-items:center; justify-content:space-between; padding:1rem; box-shadow:0 1px 0 rgba(0,0,0,0.06); background:#fff}
+        .cv-container{display:flex; flex-direction:column; padding:1rem; margin-top:1.5rem; height:calc(100vh - 72px); box-sizing:border-box}
+        .cv-iframe{flex:1; border:none; width:100%; min-height:0}
+        .btn-back{background:#333;color:#fff;padding:.6rem 1rem;border-radius:6px;text-decoration:none}
+        .cv-fallback{padding:1rem;text-align:center}
+    </style>
+</head>
+<body>
+    <header class="cv-header">
+        <h1>Curriculum Vitae</h1>
+        <div>
+            <a href="index.html" class="btn-back">Back to Home</a>
+            <button id="btnPrint" class="btn-back" style="margin-left:.5rem">Print</button>
+            <a id="btnDownload" class="btn-back" style="margin-left:.5rem" href="#">Download</a>
+        </div>
+    </header>
+
+    <div class="cv-container">
+        <!-- Embed Google Drive preview. Ensure the Drive file is shared 'Anyone with the link can view'. -->
+        <iframe class="cv-iframe" id="cvFrame" src="https://drive.google.com/file/d/19nosWeHS2A2RiC2kYM3uw8g1h7Ah1JAf/preview" title="CV preview"></iframe>
+        <div class="cv-fallback">
+            If the CV doesn't display, <a id="fallbackOpen" href="https://drive.google.com/file/d/19nosWeHS2A2RiC2kYM3uw8g1h7Ah1JAf/view?usp=sharing" target="_blank" rel="noopener noreferrer">open the CV in Google Drive</a>.
+        </div>
+    </div>
+
+    <script>
+        // File IDs / URLs
+        const fileId = '19nosWeHS2A2RiC2kYM3uw8g1h7Ah1JAf';
+        const viewUrl = `https://drive.google.com/file/d/${fileId}/view?usp=sharing`;
+        const previewUrl = `https://drive.google.com/file/d/${fileId}/preview`;
+        const downloadUrl = `https://drive.google.com/uc?export=download&id=${fileId}`;
+
+        // Buttons
+        const btnPrint = document.getElementById('btnPrint');
+        const btnDownload = document.getElementById('btnDownload');
+
+        btnDownload.setAttribute('href', downloadUrl);
+        btnDownload.setAttribute('target', '_blank');
+        btnDownload.setAttribute('rel', 'noopener noreferrer');
+
+        // Note: printing a cross-origin iframe (Google Drive) from the parent is blocked by browsers.
+        // We open the PDF in a new tab and instruct the user to use the browser Print command.
+        btnPrint.addEventListener('click', () => {
+            const newTab = window.open(viewUrl, '_blank', 'noopener');
+            if (newTab) {
+                // Give user instruction — automatic printing may be blocked by cross-origin policies.
+                setTimeout(() => {
+                    try {
+                        newTab.focus();
+                    } catch (e) {
+                        // ignore
+                    }
+                    alert('A new tab has been opened with the CV. Use your browser Print (Ctrl/Cmd+P) to print or save as PDF.');
+                }, 500);
+            } else {
+                alert('Popup blocked. Please open the CV in Google Drive from the link below and print from the new tab.');
+            }
+        });
+    </script>
+
+</body>
+</html>
